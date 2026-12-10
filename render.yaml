@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: exam-diary
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        sync: false
+      - key: STORAGE_LIMIT_MB
+        value: "500"
+      - key: APP_PASSWORD
+        sync: false
